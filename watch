@@ -1,0 +1,29 @@
+import re
+import sys
+
+
+def main():
+    print(parse(input("HTML: ")))
+
+
+def parse(s):
+    # نمط أكثر مرونة يتعامل مع المسافات حول علامة =
+    pattern = r'<iframe.*?src\s*=\s*"([^"]+)".*?></iframe>'
+    match = re.search(pattern, s, re.IGNORECASE)
+    
+    if match:
+        url = match.group(1)
+        
+        # التحقق من أن الرابط هو رابط YouTube embed
+        youtube_pattern = r'^(https?://)?(www\.)?youtube\.com/embed/([a-zA-Z0-9_-]+)$'
+        youtube_match = re.search(youtube_pattern, url)
+        
+        if youtube_match:
+            video_id = youtube_match.group(3)
+            return f"https://youtu.be/{video_id}"
+    
+    return None
+
+
+if __name__ == "__main__":
+    main()
